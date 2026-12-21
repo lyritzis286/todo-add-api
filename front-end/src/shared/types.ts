@@ -5,3 +5,7 @@ export type ButtonProps = {
   label: string;
   addClasses?: string;
 };
+
+export type TodoFormProps = {
+  onAdd: (text: string) => Promise<boolean>;
+};

@@ -5,23 +5,26 @@ import {
   todoFormSchema,
   type TodoFormValues,
 } from '@/features/todo/schemas.ts';
+import type { TodoFormProps } from '@/shared/types.ts';
 
-const TodoForm = () => {
+const TodoForm = ({ onAdd }: TodoFormProps) => {
   const {
     register,
     handleSubmit,
     reset,
     setFocus,
     formState: { errors, isSubmitting },
-  } = useForm({
+  } = useForm<TodoFormValues>({
     resolver: zodResolver(todoFormSchema),
     defaultValues: { text: '' },
   });
 
-  const onSubmit = (data: TodoFormValues) => {
-    //TODO : add onAdd
-    reset();
-    setFocus('text');
+  const onSubmit = async (data: TodoFormValues) => {
+    const ok = await onAdd(data.text);
+    if (ok) {
+      reset();
+      setFocus('text');
+    }
   };
 
   return (
