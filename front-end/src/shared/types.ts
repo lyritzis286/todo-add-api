@@ -6,6 +6,10 @@ export type ButtonProps = {
   addClasses?: string;
 };
 
-export type TodoFormProps = {
-  onAdd: (text: string) => Promise<boolean>;
+export type IconButtonProps = {
+  type?: 'button' | 'submit';
+  onClick?: () => void;
+  disabled?: boolean;
+  icon: React.ReactNode;
+  addClasses?: string;
 };

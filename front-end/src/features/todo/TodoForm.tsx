@@ -5,7 +5,7 @@ import {
   todoFormSchema,
   type TodoFormValues,
 } from '@/features/todo/schemas.ts';
-import type { TodoFormProps } from '@/shared/types.ts';
+import type { TodoFormProps } from '@/features/todo/types.ts';
 
 const TodoForm = ({ onAdd }: TodoFormProps) => {
   const {
