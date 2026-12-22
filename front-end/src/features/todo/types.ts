@@ -1,4 +1,5 @@
 import type { Todo } from '@/features/todo/schemas.ts';
+import TodoEditForm from '@/features/todo/TodoEditForm.tsx';
 
 export type TodoFormProps = {
   onAdd: (text: string) => Promise<boolean>;
@@ -13,4 +14,10 @@ export type TodoListProps = {
 
 export type TodoItemsProps = Omit<TodoListProps, 'todos'> & {
   todo: Todo;
+};
+
+export type TodoEditFormProps = {
+  todo: Todo;
+  onSave: (text: string) => Promise<boolean>;
+  onCancel: () => void;
 };
